@@ -14,7 +14,7 @@ function App() {
   useEffect(() => {
     fetch(URL, { headers: HEADERS })
       .then(r => r.json())
-      .then(dados => setTarefas(dados.results));
+      .then(dados => setTarefas(dados.results || []));
   }, []);
 
   function adicionar() {
